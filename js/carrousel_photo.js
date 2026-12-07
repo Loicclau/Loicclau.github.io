@@ -109,6 +109,46 @@ document.body.onload = function () {
   afficherMasquer4();
 /* fin de onload */
 
+/* code carrousel Titre_Crossy_Road_IA verticale */ 
+  nbr5 = 4;
+  p5 = 0;
+  container_image6 = document.getElementById("container_image6");
+  g5 = document.getElementById("g5");
+  d5 = document.getElementById("d5");
+// car vertical
+  container_image6.style.width = 270 * nbr5 + "px";
+  container_image6.style.height = "380px";
+
+  // Créer la balise vidéo
+  videoDiv5 = document.createElement("div");
+  videoDiv5.className = "photo";
+  video5 = document.createElement("video");
+  video5.src = "vid/Crossy-IA.mp4";
+  video5.loop = true; // Ajouter l'attribut loop
+  video5.muted = true; // Ajouter l'attribut muted
+  video5.autoplay = true; // Ajouter l'attribut autoplay
+  videoDiv5.appendChild(video5);
+  container_image6.appendChild(videoDiv5);
+  videoDiv5.style.width = "270px";
+  videoDiv5.style.height = "380px";
+
+  video5.style.width = "100%";
+  video5.style.height = "100%";
+  video5.style.objectFit = "contain";
+
+  for (i = 1; i <= nbr5; i++) {
+    div5 = document.createElement("div5");
+    div5.className = "photo";
+    div5.style.width = "270px";
+    div5.style.height = "380px";
+    div5.style.backgroundImage = "url('img/CROSSY" + i + ".png')";
+    div5.style.backgroundSize = "contain";
+    div5.style.backgroundRepeat = "no-repeat";
+    container_image6.appendChild(div5);
+}
+afficherMasquer5();
+/* fin de onload */
+
 d.onclick = function () {
   if (p > -nbr + 1) p--;
   container_image1.style.transform = "translate(" + p * 442 + "px)";
@@ -193,6 +233,28 @@ function afficherMasquer4() {
   else d4.style.visibility = "visible";
 }
 
+d5.onclick = function () {
+  if (p5 > -nbr5 + 1) p5--;
+  container_image6.style.transform = "translateX(" + p5 * 270 + "px)";
+  container_image6.style.transition = "all 0.5s ease";
+  afficherMasquer5();
+};
+
+g5.onclick = function () {
+  if (p5 < 0) p5++;
+  container_image6.style.transform = "translateX(" + p5 * 270 + "px)";
+  container_image6.style.transition = "all 0.5s ease";
+  afficherMasquer5();
+};
+
+function afficherMasquer5() {
+  if (p5 == 0) g5.style.visibility = "hidden";
+  else g5.style.visibility = "visible";
+
+  if (p5 == -nbr5 + 1) d5.style.visibility = "hidden";
+  else d5.style.visibility = "visible";
+}
+
 // Fonction pour réinitialiser la variable p
 //remettre les carrousels sur la video si le format d'ecran change
 function resetP() {
@@ -215,6 +277,11 @@ function resetP() {
   container_image5.style.transform = "translate(" + p4 * -442 + "px)";
   container_image5.style.transition = "all 0.5s ease";
   afficherMasquer4();
+  
+  p5 = 0;
+  container_image6.style.transform = "translateX(0px)";
+  container_image6.style.transition = "all 0.5s ease";
+  afficherMasquer5();
 }
 
 // Ajouter un écouteur d'événement pour surveiller les changements dans le media query
