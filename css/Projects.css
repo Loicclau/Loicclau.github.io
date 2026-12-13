@@ -76,92 +76,37 @@
   transition: opacity 2s ease, transform 1s ease;
 }
 
-#container_image1 {
-  width: 442px;
-  height: 246px;
-}
-
-#container_image2 {
-  width: 442px;
-  height: 246px;
-}
-
-#container_image3 {
-  width: 442px;
-  height: 246px;
-}
-
-#container_image4 {
-  width: 442px;
-  height: 246px;
-}
-
-#container_image5 {
-  width: 442px;
-  height: 246px;
-}
-
-/* Conteneur vertical */
-#container_image6 {
-  width: 246px;
-  height: 442px;
-  overflow: hidden;
-  position: relative;
-}
-
-/* Vidéo verticale */
-#container_image6 video {
+/* ===== CARROUSELS =====
+   .carrousel / .carrouselDroite / .carrouselGauche2 = le cadre (overflow: hidden)
+   #container_imageN = la bande qui coulisse (translateX en % fait par le JS)
+   Chaque slide = 100 % de l'INTERIEUR du cadre*/
+[id^="container_image"] {
+  display: flex;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  transition: transform 0.5s ease;
+}
+
+[id^="container_image"] > * {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+.photo {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.photo video,
+[id^="container_image"] > video {
   display: block;
-}
-
-/* Carrousel */
-#container_image6 .photo {
   width: 100%;
   height: 100%;
+  object-fit: cover; /* remplit tout le cadre*/
 }
-
-/* Images */
-#container_image6 img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-
-
-#container_image1 video {
-  width: 100%;
-  height: auto;
-}
-
-#container_image2 video {
-  width: 100%;
-  height: auto;
-}
-
-#container_image3 video {
-  width: 100%;
-  height: auto;
-}
-
-#container_image4 video {
-  width: 100%;
-  height: auto;
-}
-
-#container_image5 video {
-  width: 100%;
-  height: auto;
-}
-
-#container_image5 .photo video {
-  display: block;
-  margin-top: -20px;
-}
-
 
 .text_box {
   color: rgb(255, 255, 255);
@@ -382,24 +327,6 @@
   transform: translateY(-50%) scale(1.1);
 }
 
-
-.photo {
-  width: 442px;
-  height: 246px;
-  margin: 0;
-  display: inline-block;
-  background-size: cover;
-
-  /*
-    max-width: 320px;
-     float: left; 
-    border: 3px solid white;
-    border-radius: 10px;
-    margin-right: 15px;
-    margin: 0 auto 15px;
-    margin-top: 20px;*/
-}
-
 @media only screen and (max-width: 800px) {
   .carrousel {
     margin-bottom: 20px;
@@ -415,10 +342,6 @@
 }
 
 @media only screen and (max-width: 560px) {
-  .photo {
-    width: 332px;
-    height: 184px;
-  }
 
   .carrousel {
     width: 332px;
@@ -440,21 +363,6 @@
     float: right;
     clear: both;
     margin-right: 0; /*Video carrouselGauche2 centre*/
-  }
-
-  #container_image,
-  #container_image2,
-  #container_image3,
-  #container_image4,
-  #container_image5 {
-    width: 332px;
-    height: 184px;
-  }
-
-  /* VERTICALE */
-  #container_image6 { 
-    width: 184px;
-    height: 332px;
   }
 
   #g,
@@ -485,10 +393,6 @@
 }
 
 @media only screen and (max-width: 390px) {
-  .photo {
-    width: 290px;
-    height: 165px;
-  }
 
   .carrousel {
     width: 290px;
@@ -512,18 +416,5 @@
     margin-right: 0; /*Video carrouselGauche2 centre*/
   }
 
-  #container_image,
-  #container_image2,
-  #container_image3,
-  #container_image4,
-  #container_image5{
-    width: 290px;
-    height: 165px;
-  }
   
-  /* VERTICALE */
-  #container_image6 {
-    width: 165px;
-    height: 290px;
-  }
 }
